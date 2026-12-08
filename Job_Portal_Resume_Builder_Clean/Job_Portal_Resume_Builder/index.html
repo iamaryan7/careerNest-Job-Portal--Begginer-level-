@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareerNest Job Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="top">
+    <div class="brand">↗ <b>Career</b>Nest</div>
+    <div>
+      <button class="btn line" id="login">Log in</button>
+      <button class="btn" id="signup">Sign up</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="side">
+      <a class="nav active" data-page="find">⌕ Find jobs</a>
+      <a class="nav" data-page="saved">♡ Saved jobs</a>
+      <a class="nav" data-page="applications">▤ Applications</a>
+      <a class="nav" data-page="resume">✎ Resume builder</a>
+    </aside>
+    <main class="main">
+      <section id="find">
+        <div class="hero">
+          <span class="eyebrow">YOUR NEXT CHAPTER</span>
+          <h1>Find work that<br />moves you forward.</h1>
+          <p>
+            Discover opportunities, save interesting roles and build a resume
+            that tells your story.
+          </p>
+          <button class="btn" id="resumeTop">Build my resume</button>
+        </div>
+        <div class="head">
+          <h2>Explore jobs</h2>
+        </div>
+        <div class="toolbar">
+          <input
+            id="search"
+            class="field search"
+            placeholder="Job title, company or skill"
+          />
+          <select id="location" class="field" style="max-width: 160px">
+            <option>All locations</option>
+            <option>Remote</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+            <option>Bengaluru</option>
+          </select>
+          <select id="type" class="field" style="max-width: 150px">
+            <option>All types</option>
+            <option>Full-time</option>
+            <option>Internship</option>
+            <option>Contract</option>
+          </select>
+        </div>
+        <div id="jobs" class="grid"></div>
+      </section>
+      <section id="saved" class="hidden">
+        <div class="head">
+          <h2>Saved jobs</h2>
+        </div>
+        <div id="savedjobs" class="grid"></div>
+      </section>
+      <section id="applications" class="hidden">
+        <div class="head">
+          <h2>My applications</h2>
+        </div>
+        <div id="apps" class="grid"></div>
+      </section>
+      <section id="resume" class="hidden">
+        <div class="head">
+          <div>
+            <h2>Resume builder</h2>
+            <p class="muted">
+              Fill in your details. Preview updates as you type.
+            </p>
+          </div>
+          <button class="btn" id="print">Print / Save PDF</button>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>Your details</h3>
+
+            <label>Full name</label>
+            <input class="field rf" id="name" placeholder="Your full name" />
+
+            <label>Professional title</label>
+            <input class="field rf" id="title" placeholder="Junior Java Developer" />
+
+            <label>Email</label>
+            <input class="field rf" id="email" placeholder="you@example.com" />
+
+            <label>Phone</label>
+            <input class="field rf" id="phone" placeholder="+91 00000 00000" />
+
+            <label>Location</label>
+            <input class="field rf" id="place" placeholder="City, India" />
+
+            <label>Profile summary</label>
+            <textarea class="field rf" id="summary" rows="3"
+              placeholder="A short professional introduction"></textarea>
+
+            <label>Skills (comma separated)</label>
+            <input class="field rf" id="skills" placeholder="Java, HTML, CSS, JavaScript" />
+
+            <label>Education</label>
+            <textarea class="field rf" id="education" rows="3"
+              placeholder="Qualification, institute, year"></textarea>
+
+            <label>Projects / Experience</label>
+            <textarea class="field rf" id="experience" rows="4"
+              placeholder="Project name and what you achieved"></textarea>
+
+            <button class="btn alt" id="saveResume">
+              Save resume details
+            </button>
+          </div>
+          <div class="card" id="paper">
+            <span class="eyebrow">RESUME PREVIEW</span>
+            <h1 id="pn">Your Name</h1>
+            <h3 id="pt">Professional Title</h3>
+            <p id="pc" class="muted">Email · Phone · Location</p>
+            <hr />
+            <h3>Profile</h3>
+            <p id="ps">Your summary will appear here.</p>
+            <h3>Skills</h3>
+            <p id="pk">Your skills will appear here.</p>
+            <h3>Education</h3>
+            <p id="pe">Your education will appear here.</p>
+            <h3>Projects & Experience</h3>
+            <p id="px">Your projects will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">
+    CareerNest · Job portal demo · Resume printable to PDF
+  </footer>
+  <div id="auth" class="modal hidden">
+    <div class="modalbox">
+      <div class="between">
+        <h2>Demo sign in</h2>
+        <button class="btn line" data-close="auth">✕</button>
+      </div>
+      <p class="muted">No real account is created.</p>
+      <label>Your name</label>
+      <input id="user" class="field" placeholder="Your name" />
+      <div class="actions">
+        <button class="btn" id="continue">Continue</button>
+      </div>
+    </div>
+  </div>
+  <div id="apply" class="modal hidden">
+    <div class="modalbox">
+      <div class="between">
+        <h2>Apply for this job</h2>
+        <button class="btn line" data-close="apply">✕</button>
+      </div>
+      <p id="jobtitle" class="muted"></p>
+      <label>Short note to employer</label>
+      <textarea id="note" class="field" rows="4"
+        placeholder="Why are you a good fit?"></textarea>
+      <div class="actions">
+        <button class="btn" id="submit">Submit demo application</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
